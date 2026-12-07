@@ -1,6 +1,8 @@
 <?php
 // PWD pertemuan 11
+session_start();
 require_once "koneksi.php";
+require_once "auth.php";
 
 $versi_server = mysqli_get_server_info($koneksi);
 
@@ -21,6 +23,8 @@ mysqli_close($koneksi);
     <title>Pendaftaran Anggota Perpustakaan</title>
 </head>
 <body>
+    <h2>Selamat Datang <?= $_SESSION['nama_lengkap']; ?></h2>
+    <h2>Data Anggota Perpustakaan</h2>
     <table border="1" cellspacing="0">
         <tr>
             <th>Id</th>
@@ -54,6 +58,11 @@ mysqli_close($koneksi);
     <?php } ?>
     </table>
     <?php mysqli_free_result($hasil);?>
-    <br><button type="button" onclick="window.location.href='form_anggota.php'">Kembali</button>
+    <br><button type="button" onclick="window.location.href='form_anggota.php'">Kembali</button><br><br>
+
+    <form action="logout.php" method="post" style="display:inline;" onsubmit="return confirm('Yakin ingin logout?');">
+        <button type="submit">Logout</button>
+    </form>
+    <br><br>
 </body>
 </html>
